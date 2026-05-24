@@ -1,87 +1,60 @@
-import { useMenuItems, useMenuCategories, useDeleteMenuItem } from '@/hooks'
-import { useUiStore } from '@/store'
-import PageHeader from '@/components/shared/PageHeader'
-import { Card } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { PageLoader } from '@/components/shared/LoadingSpinner'
-import { formatCurrency } from '@/lib/utils'
 import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { useMenuItems, useMenuCategories } from '@/hooks'
+import PageHeader from '@/components/layout/page-header'
+import { DishCard, GlassCard, GlassCardHeader, GlassCardContent, GlassCardTitle } from '@/components/cards'
+import { Button } from '@/components/ui'
+import { ChipGroup } from '@/components/forms'
+import { PageLoader } from '@/components/shared/LoadingSpinner'
+import { FAB } from '@/components/feedback'
+import { formatCurrency } from '@/lib/utils'
+import { useUiStore } from '@/store'
 
 export default function MenuPage() {
   const [category, setCategory] = useState('')
   const { data: categories } = useMenuCategories()
-  const { data, isLoading } = useMenuItems({ category: category || undefined })
-  const deleteItem = useDeleteMenuItem()
-  const showToast = useUiStore((s) => s.showToast)
+  const { data, isLoading } = useMenuItems({ category: category || undefined, limit: 50 })
 
   if (isLoading) return <PageLoader />
 
+  const chipOptions = [
+    { value: '', label: 'All' },
+    ...(categories || []).map(c => ({ value: c, label: c })),
+  ]
+
+  const items = data?.items || []
+
   return (
-    <div className="space-y-gutter">
+    <motion.div
+      className="space-y-gutter"
+      initial="hidden"
+      animate="visible"
+      variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05 } } }}
+    >
       <PageHeader
         title="Menu Manager"
         description="Manage your restaurant's menu items"
-        action={<Button>Add Item</Button>}
+        action={<Button icon="add" variant="primary">Add Item</Button>}
       />
 
-      <div className="flex gap-2 mb-6 overflow-x-auto">
-        <button
-          onClick={() => setCategory('')}
-          className={`px-4 py-2 rounded-full text-label-sm font-medium transition-colors whitespace-nowrap ${
-            !category ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant hover:text-on-surface'
-          }`}
-        >
-          All
-        </button>
-        {(categories || []).map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-4 py-2 rounded-full text-label-sm font-medium transition-colors whitespace-nowrap ${
-              category === cat ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant hover:text-on-surface'
-            }`}
-          >
-            {cat}
-          </button>
+      <ChipGroup options={chipOptions} value={category} onChange={setCategory} />
+
+      <div className="masonry-grid">
+        {items.map((item) => (
+          <div key={item._id} className="masonry-item">
+            <DishCard
+              name={item.name}
+              description={item.description}
+              price={item.price}
+              image={item.image}
+              badge={item.isFeatured ? 'Featured' : undefined}
+              badgeVariant={item.isFeatured ? 'primary' : 'secondary'}
+            />
+          </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-        {data?.items?.map((item) => (
-          <Card key={item._id} className="overflow-hidden">
-            {item.image && (
-              <div className="relative h-40 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-              </div>
-            )}
-            <div className="p-4 space-y-3">
-              <div className="flex justify-between items-start">
-                <h3 className="font-headline text-[18px] font-bold text-on-surface">{item.name}</h3>
-                <span className="font-label text-label-sm text-primary">{formatCurrency(item.price)}</span>
-              </div>
-              {item.description && (
-                <p className="text-on-surface-variant text-body-md line-clamp-2">{item.description}</p>
-              )}
-              <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                <span className="text-on-surface-variant text-label-sm uppercase">{item.category}</span>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => deleteItem.mutate(item._id)}
-                    className="text-error/70 hover:text-error text-label-sm transition-colors"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
+      <FAB icon="add" />
+    </motion.div>
   )
 }

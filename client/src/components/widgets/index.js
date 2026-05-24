@@ -1,0 +1,5 @@
+export { default as KitchenFeed } from './kitchen-feed'
+export { default as PopularDishesGrid } from './popular-dishes'
+export { default as OccupancyHeatmap } from './occupancy-heatmap'
+export { default as Timeline } from './timeline'
+export { TableElement, FloorPlanCanvas, FloorPlanToolbar } from './floor-plan'

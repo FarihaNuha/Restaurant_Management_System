@@ -1,55 +1,58 @@
+import { motion } from 'framer-motion'
 import { useStaff } from '@/hooks'
-import PageHeader from '@/components/shared/PageHeader'
-import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import PageHeader from '@/components/layout/page-header'
+import { EmployeeCard, StatCardsGrid } from '@/components/cards'
+import { Button } from '@/components/ui'
 import { PageLoader } from '@/components/shared/LoadingSpinner'
+import { SearchInput } from '@/components/forms'
+import { FAB } from '@/components/feedback'
+import { useState } from 'react'
 
 export default function StaffPage() {
+  const [search, setSearch] = useState('')
   const { data, isLoading } = useStaff({ limit: 50 })
 
   if (isLoading) return <PageLoader />
 
+  const staff = data?.staff || []
+
+  const filtered = search
+    ? staff.filter(s => s.name?.toLowerCase().includes(search.toLowerCase()) || s.position?.toLowerCase().includes(search.toLowerCase()))
+    : staff
+
+  const stats = [
+    { label: 'Total Staff', value: staff.length, icon: 'group' },
+    { label: 'Active', value: staff.filter(s => s.isActive).length, icon: 'verified', color: 'success' },
+    { label: 'Avg Efficiency', value: '94%', icon: 'trending_up', color: 'primary' },
+    { label: 'Labor Cost', value: staff.reduce((s, m) => s + (m.hourlyRate || 0), 0), format: (v) => `$${v}/hr`, icon: 'payments' },
+  ]
+
   return (
-    <div className="space-y-gutter">
+    <motion.div
+      className="space-y-gutter"
+      initial="hidden"
+      animate="visible"
+      variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05 } } }}
+    >
       <PageHeader
         title="Staff Registry"
         description="Manage your team"
-        action={<Button>Add Staff</Button>}
+        action={<Button icon="add" variant="primary">Add Staff</Button>}
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-        {data?.staff?.map((member) => (
-          <Card key={member._id}>
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-full border-2 border-primary overflow-hidden bg-surface-container-high flex items-center justify-center flex-shrink-0">
-                {member.avatar ? (
-                  <img src={member.avatar} alt={member.name} className="w-full h-full object-cover" />
-                ) : (
-                  <span className="material-symbols-outlined text-primary">person</span>
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-headline text-[18px] text-on-surface truncate">{member.name}</h3>
-                <p className="text-on-surface-variant text-label-sm">{member.position}</p>
-              </div>
-              <Badge>{member.role}</Badge>
-            </div>
-            <div className="mt-4 pt-4 border-t border-white/5 grid grid-cols-2 gap-4">
-              <div>
-                <p className="text-on-surface-variant text-label-sm uppercase">Department</p>
-                <p className="text-on-surface text-body-md">{member.department || 'N/A'}</p>
-              </div>
-              <div>
-                <p className="text-on-surface-variant text-label-sm uppercase">Status</p>
-                <p className={member.isActive ? 'text-green-400' : 'text-red-400'}>
-                  {member.isActive ? 'Active' : 'Inactive'}
-                </p>
-              </div>
-            </div>
-          </Card>
+      <StatCardsGrid stats={stats} columns={4} />
+
+      <div className="flex items-center justify-between">
+        <SearchInput value={search} onChange={setSearch} placeholder="Search staff..." />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        {filtered.map((member) => (
+          <EmployeeCard key={member._id} {...member} />
         ))}
       </div>
-    </div>
+
+      <FAB icon="person_add" />
+    </motion.div>
   )
 }

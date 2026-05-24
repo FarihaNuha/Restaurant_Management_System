@@ -1,88 +1,77 @@
+import { motion } from 'framer-motion'
 import { useOrders, useUpdateOrderStatus } from '@/hooks'
-import PageHeader from '@/components/shared/PageHeader'
-import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import PageHeader from '@/components/layout/page-header'
+import { GlassCard, GlassCardHeader, GlassCardContent, GlassCardTitle } from '@/components/cards'
+import Badge from '@/components/ui/badge'
+import Button from '@/components/ui/button'
 import { PageLoader } from '@/components/shared/LoadingSpinner'
+import { SearchInput } from '@/components/forms'
 import { formatCurrency, formatRelativeTime } from '@/lib/utils'
+import { useState } from 'react'
 
 export default function OrdersPage() {
+  const [search, setSearch] = useState('')
   const { data, isLoading } = useOrders({ limit: 50 })
   const updateStatus = useUpdateOrderStatus()
 
   if (isLoading) return <PageLoader />
 
   return (
-    <div className="space-y-gutter">
+    <motion.div
+      className="space-y-gutter"
+      initial="hidden"
+      animate="visible"
+    >
       <PageHeader
         title="Orders"
         description="Track and manage all orders"
+        action={<SearchInput value={search} onChange={setSearch} placeholder="Search orders..." />}
       />
 
-      <div className="grid grid-cols-1 gap-gutter">
-        {data?.orders?.map((order) => (
-          <Card key={order._id}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-6">
-                <div>
-                  <p className="font-label text-label-sm text-primary">{order.orderNumber}</p>
-                  <p className="text-on-surface-variant text-label-sm">
-                    {formatRelativeTime(order.createdAt)}
-                  </p>
+      <GlassCard padding="none">
+        <div className="divide-y divide-tertiary-container/10">
+          {(data?.orders || []).map((order) => (
+            <div key={order._id} className="p-6 hover:bg-white/5 transition-colors">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-6">
+                  <div>
+                    <p className="font-label text-label-sm text-primary">{order.orderNumber}</p>
+                    <p className="text-on-surface-variant text-label-sm">{formatRelativeTime(order.createdAt)}</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-on-surface-variant text-label-sm uppercase">Table</p>
+                    <p className="font-bold text-on-surface">{order.tableNumber || 'N/A'}</p>
+                  </div>
+                  <p className="font-headline text-headline-md text-primary">{formatCurrency(order.total)}</p>
                 </div>
-                <div className="text-center">
-                  <p className="text-on-surface-variant text-label-sm uppercase">Table</p>
-                  <p className="font-bold text-on-surface">{order.tableNumber || 'N/A'}</p>
+
+                <div className="flex items-center gap-3">
+                  <Badge status={order.status} />
+                  {order.status === 'pending' && (
+                    <Button size="sm" onClick={() => updateStatus.mutate({ id: order._id, data: { status: 'confirmed' } })}>
+                      Confirm
+                    </Button>
+                  )}
+                  {order.status === 'confirmed' && (
+                    <Button size="sm" variant="outline" onClick={() => updateStatus.mutate({ id: order._id, data: { status: 'preparing' } })}>
+                      Prepare
+                    </Button>
+                  )}
                 </div>
-                <div className="text-center">
-                  <p className="text-on-surface-variant text-label-sm uppercase">Items</p>
-                  <p className="font-bold text-on-surface">{order.items?.length || 0}</p>
-                </div>
-                <p className="font-headline text-headline-md text-primary">
-                  {formatCurrency(order.total)}
-                </p>
               </div>
 
-              <div className="flex items-center gap-3">
-                <Badge
-                  className={
-                    order.status === 'pending'
-                      ? 'bg-yellow-500/10 text-yellow-400'
-                      : order.status === 'preparing'
-                      ? 'bg-orange-500/10 text-orange-400'
-                      : order.status === 'completed'
-                      ? 'bg-green-500/10 text-green-400'
-                      : ''
-                  }
-                >
-                  {order.status}
-                </Badge>
-
-                {order.status === 'pending' && (
-                  <button
-                    onClick={() =>
-                      updateStatus.mutate({ id: order._id, data: { status: 'confirmed' } })
-                    }
-                    className="bg-primary/10 text-primary px-3 py-1 rounded-lg text-label-sm font-medium hover:bg-primary/20 transition-colors"
-                  >
-                    Confirm
-                  </button>
-                )}
+              <div className="mt-4 pt-4 border-t border-white/5 space-y-1.5">
+                {order.items?.map((item, i) => (
+                  <div key={i} className="flex items-center justify-between text-body-md">
+                    <span className="text-on-surface">{item.quantity}x {item.name}</span>
+                    <span className="text-on-surface-variant">{formatCurrency(item.totalPrice)}</span>
+                  </div>
+                ))}
               </div>
             </div>
-
-            <div className="mt-4 pt-4 border-t border-white/5 space-y-2">
-              {order.items?.map((item, i) => (
-                <div key={i} className="flex items-center justify-between text-body-md">
-                  <span className="text-on-surface">
-                    {item.quantity}x {item.name}
-                  </span>
-                  <span className="text-on-surface-variant">{formatCurrency(item.totalPrice)}</span>
-                </div>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
+          ))}
+        </div>
+      </GlassCard>
+    </motion.div>
   )
 }

@@ -1,64 +1,66 @@
+import { motion } from 'framer-motion'
 import { useReservations } from '@/hooks'
-import PageHeader from '@/components/shared/PageHeader'
-import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { PageLoader } from '@/components/shared/LoadingSpinner'
+import PageHeader from '@/components/layout/page-header'
+import { GlassCard, GlassCardHeader, GlassCardTitle, GlassCardContent } from '@/components/cards'
+import { Badge, Button } from '@/components/ui'
+import { Timeline } from '@/components/widgets'
+import { PageLoader, EmptyState } from '@/components/data-display'
 import { formatDate } from '@/lib/utils'
+import { useState } from 'react'
 
 export default function ReservationsPage() {
-  const today = new Date().toISOString().split('T')[0]
-  const { data, isLoading } = useReservations({ date: today })
+  const [date, setDate] = useState(new Date().toISOString().split('T')[0])
+  const { data, isLoading } = useReservations({ date })
 
   if (isLoading) return <PageLoader />
 
+  const reservations = data?.reservations || []
+
+  const timelineEvents = reservations.map(r => ({
+    title: r.customer?.name,
+    description: `${r.guestCount} guests • ${r.customer?.phone}`,
+    time: r.time,
+    color: r.status === 'confirmed' ? 'primary' : r.status === 'seated' ? 'green' : 'gray',
+    pulse: r.status === 'confirmed',
+  }))
+
   return (
-    <div className="space-y-gutter">
-      <PageHeader
-        title="Floor Plan"
-        description="Manage reservations and table occupancy"
-      />
-
-      <div className="grid grid-cols-1 gap-gutter">
-        {data?.reservations?.map((res) => (
-          <Card key={res._id}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-6">
-                <div className="h-12 w-12 bg-primary/20 rounded-full flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary">person</span>
-                </div>
-                <div>
-                  <p className="font-headline text-[18px] text-on-surface">{res.customer?.name}</p>
-                  <p className="text-on-surface-variant text-label-sm">{res.customer?.phone}</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-on-surface-variant text-label-sm uppercase">Guests</p>
-                  <p className="font-bold text-on-surface">{res.guestCount}</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-on-surface-variant text-label-sm uppercase">Time</p>
-                  <p className="font-bold text-on-surface">{res.time}</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Badge
-                  className={
-                    res.status === 'confirmed'
-                      ? 'bg-blue-500/10 text-blue-400'
-                      : res.status === 'seated'
-                      ? 'bg-emerald-500/10 text-emerald-400'
-                      : res.status === 'completed'
-                      ? 'bg-gray-500/10 text-gray-400'
-                      : ''
-                  }
-                >
-                  {res.status}
-                </Badge>
-              </div>
-            </div>
-          </Card>
-        ))}
+    <motion.div className="flex gap-gutter min-h-[calc(100vh-160px)]" initial="hidden" animate="visible">
+      <div className="flex-1 space-y-gutter">
+        <PageHeader title="Floor Plan" description="Visual table management" />
+        <GlassCard padding="large" className="rounded-[40px]">
+          <div className="flex items-center justify-center py-16 text-on-surface-variant text-body-md">
+            Interactive floor plan canvas — drag-and-enable tables
+          </div>
+        </GlassCard>
       </div>
-    </div>
+
+      <div className="w-96 flex-shrink-0 space-y-gutter">
+        <GlassCard padding="medium">
+          <GlassCardHeader>
+            <GlassCardTitle>Reservations</GlassCardTitle>
+            <span className="text-label-sm text-primary font-bold">{reservations.length} Today</span>
+          </GlassCardHeader>
+          <GlassCardContent>
+            {timelineEvents.length === 0 ? (
+              <EmptyState icon="table_restaurant" title="No reservations" description="No reservations for today" />
+            ) : (
+              <Timeline events={timelineEvents} />
+            )}
+          </GlassCardContent>
+        </GlassCard>
+
+        <GlassCard padding="medium">
+          <GlassCardHeader>
+            <GlassCardTitle>Quick Actions</GlassCardTitle>
+          </GlassCardHeader>
+          <GlassCardContent className="space-y-3">
+            <Button className="w-full" icon="add" variant="primary">New Reservation</Button>
+            <Button className="w-full" icon="table_restaurant" variant="outline">Manage Tables</Button>
+            <Button className="w-full" icon="history" variant="ghost">View History</Button>
+          </GlassCardContent>
+        </GlassCard>
+      </div>
+    </motion.div>
   )
 }
