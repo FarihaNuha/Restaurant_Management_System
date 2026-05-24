@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Epicure | The Future of Fine Dining Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .neumorphic-button {
+            box-shadow: -5px -5px 15px rgba(255, 183, 125, 0.05), 5px 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neumorphic-button:hover {
+            box-shadow: -2px -2px 10px rgba(255, 183, 125, 0.1), 2px 2px 10px rgba(0, 0, 0, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .neumorphic-button:active {
+            box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.5), inset -5px -5px 10px rgba(255, 255, 255, 0.02);
+            transform: translateY(1px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 134, 0, 0.1) 0%, transparent 70%);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse-orange {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 183, 125, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 183, 125, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 183, 125, 0); }
+        }
+
+        .parallax-bg {
+            transform: translateZ(-1px) scale(2);
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-surface-variant": "#ddc1ae", surface: "#131313", "secondary-container": "#ffbf00", "tertiary-container": "#abab9d", "surface-container-low": "#1c1b1b", "surface-dim": "#131313", error: "#ffb4ab", primary: "#ffb77d", "on-tertiary-container": "#3f3f34", "secondary-fixed-dim": "#fbbc00", "on-tertiary": "#303127", "on-primary-fixed": "#2f1500", tertiary: "#c8c7b8", "on-primary-container": "#623200", "surface-container-highest": "#353534", "secondary-fixed": "#ffdfa0", "inverse-primary": "#904d00", "surface-variant": "#353534", "outline-variant": "#564334", "on-secondary-fixed-variant": "#5c4300", "on-primary-fixed-variant": "#6e3900", background: "#131313", "tertiary-fixed": "#e4e3d4", "inverse-on-surface": "#313030", "primary-fixed-dim": "#ffb77d", "primary-container": "#ff8c00", "on-background": "#e5e2e1", "on-secondary": "#402d00", outline: "#a48c7a", "on-error": "#690005", "on-primary": "#4d2600", "surface-container-lowest": "#0e0e0e", "inverse-surface": "#e5e2e1", "on-secondary-container": "#6d5000", "surface-container": "#201f1f", "on-error-container": "#ffdad6", "on-surface": "#e5e2e1", "error-container": "#93000a", "tertiary-fixed-dim": "#c8c7b8", "on-tertiary-fixed": "#1b1c13", "on-tertiary-fixed-variant": "#47483c", secondary: "#ffe2ab", "surface-tint": "#ffb77d", "on-secondary-fixed": "#261a00", "surface-container-high": "#2a2a2a", "surface-bright": "#3a3939", "primary-fixed": "#ffdcc3"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {unit: "8px", "margin-safe": "40px", gutter: "24px", "panel-padding": "32px", "stack-gap": "16px"}, fontFamily: {"headline-md": ["Sora"], "headline-lg": ["Sora"], "headline-lg-mobile": ["Sora"], "display-lg": ["Sora"], "body-lg": ["Inter"], "body-md": ["Inter"], "label-sm": ["JetBrains Mono"], headline: ["Sora"], display: ["Sora"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"headline-md": ["24px", {lineHeight: "1.3", fontWeight: "500"}], "headline-lg": ["32px", {lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-lg-mobile": ["24px", {lineHeight: "1.2", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "1.0", letterSpacing: "0.05em", fontWeight: "500"}]}}}};</script>
+</head>
+<body class="bg-surface selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-[24px] border-b border-white/10 shadow-2xl shadow-black/50 docked full-width top-0 z-50 fixed w-full h-20 px-margin-safe flex justify-between items-center">
+<div class="flex items-center gap-12">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">Epicure</span>
+<nav class="hidden md:flex gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Michelin Pricing</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Kitchen Live</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-high px-4 py-2 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-size: 20px;">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface w-32 placeholder:text-on-surface-variant/50" placeholder="Global Search..." type="text"/>
+</div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="settings">settings</span>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Executive Chef Profile" data-alt="A professional close-up portrait of a high-end executive chef wearing a crisp white double-breasted chef's jacket with subtle amber embroidery. The lighting is dramatic and warm, highlighting the chef's expertise and confidence. The background is a blurred, high-end commercial kitchen with warm metallic tones, aligning with the luxurious and sophisticated brand identity of Epicure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-YhIdJwr2LlOFIL8GfHHuhBgWTWz1Rm7JOmtjeEtOGTreYWdiQf5_ntxt4k0W6tzp_moREyRdLNd38JG-fBMeGRVEmgppKt3rFSenLmmyYz2RluiZWJNpgGI1Qt-W6aqltUFL8_2Nm_EwLgimmvMgi-YbdxkSqo6XBgiKqTRUquYtEeNEICRxbxBTLx3MFR8Qi7FmfQ6_VAaaXbsRm8HRIF9ep6WrEoftKfSv0aLX9yRIEmWVm1FpEBS3bvJ6qf5tpsXSVmFt_pk"/>
+</div>
+</div>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative h-screen min-h-[800px] flex items-center overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 z-0">
+<img alt="Luxury Kitchen Background" class="w-full h-full object-cover opacity-40 parallax-bg" data-alt="A wide-angle, high-fidelity cinematic photograph of a luxury Michelin-star kitchen at night. The space is filled with polished stainless steel surfaces, copper cookware, and high-end industrial equipment. Warm amber lighting catches the steam rising from professional stovetops. The overall atmosphere is dark, moody, and highly professional, utilizing deep matte blacks and glowing orange highlights to create a sense of technological precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA631N-TRX73yyhAvr_xycD8fvGUd2GLITW8dkDQRMZlozzwuignX1nEt0_JOJMH2Om8xppjDnkj7faEGzM15KEX5u5od8pOxJq82XjeuJyc9e6sSjf_PBxR7ADGaM3u3qJ4VB-WKbWt_eEuxddLLVSBMhGYvDUKlKLA1NOh7sU_adeNTdgTX0tkL8e-3y2nOWisT7DHJ1Aqz8AyoNbKb3o4g9hbPgAMYKo7ElIIjq0jSnFCZNa0hS0gqgezMpG6Lp60S00gwRW2ww"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 w-full px-margin-safe max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+<div class="flex-1 text-left space-y-8 reveal active">
+<div class="inline-flex items-center gap-2 px-4 py-2 glass-panel rounded-full border border-primary/20 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Michelin Registry Edition</span>
+</div>
+<h1 class="font-display-lg text-display-lg lg:text-[72px] leading-tight text-on-surface">
+                        The Future of <span class="text-primary italic">Fine Dining</span> Operations
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Streamline your establishment with digital alchemy. Real-time kitchen management, AI-driven inventory, and POS systems designed for the world's most demanding culinary spaces.
+                    </p>
+<div class="flex flex-wrap gap-6 pt-4">
+<button class="neumorphic-button bg-primary text-on-primary-container px-10 py-4 rounded-xl font-headline-md text-headline-md flex items-center gap-3">
+                            Start Managing
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="glass-panel text-on-surface px-10 py-4 rounded-xl border border-white/10 font-headline-md text-headline-md hover:bg-white/5 transition-all">
+                            Book Demo
+                        </button>
+</div>
+</div>
+<!-- Floating Glass Previews -->
+<div class="flex-1 relative hidden lg:block reveal active" style="transition-delay: 200ms;">
+<div class="relative w-full aspect-square">
+<!-- Main Dashboard Card -->
+<div class="absolute top-0 right-0 w-80 glass-panel p-6 rounded-3xl border border-white/10 shadow-2xl animate-bounce" style="animation-duration: 6s;">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="monitoring">monitoring</span>
+</div>
+<span class="text-primary font-label-sm">+18.4% Revenue</span>
+</div>
+<div class="space-y-3">
+<div class="h-2 w-full bg-white/5 rounded-full"><div class="h-full w-4/5 bg-primary rounded-full"></div></div>
+<div class="h-2 w-full bg-white/5 rounded-full"><div class="h-full w-2/3 bg-primary/60 rounded-full"></div></div>
+<div class="h-2 w-full bg-white/5 rounded-full"><div class="h-full w-1/2 bg-primary/30 rounded-full"></div></div>
+</div>
+</div>
+<!-- Live Kitchen Feed Card -->
+<div class="absolute bottom-10 left-0 w-72 glass-panel p-6 rounded-3xl border border-white/10 shadow-2xl animate-pulse" style="animation-duration: 4s;">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-3 h-3 bg-primary rounded-full pulse-orange"></div>
+<span class="font-headline-md text-[18px] text-on-surface">Live Kitchen</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-label-sm text-on-surface-variant">
+<span>Station 4: Grill</span>
+<span class="text-primary">Preparing</span>
+</div>
+<div class="flex justify-between text-label-sm text-on-surface-variant">
+<span>Station 1: Garde</span>
+<span class="text-secondary-container">Plating</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Grid Section -->
+<section class="py-32 px-margin-safe bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24 reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Orchestrated Precision</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                        A seamless ecosystem of tools designed to harmonize front-of-house elegance with back-of-house efficiency.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1: POS -->
+<div class="glass-panel p-panel-padding rounded-[32px] group hover:bg-white/5 transition-all duration-500 reveal" style="transition-delay: 100ms;">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-8 border border-white/5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="point_of_sale">point_of_sale</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Fluid POS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                            A tactile, lightning-fast interface designed for high-pressure service. One-tap modifications and instant kitchen syncing.
+                        </p>
+<div class="h-1 w-0 bg-primary group-hover:w-full transition-all duration-500"></div>
+</div>
+<!-- Feature 2: Kitchen Management -->
+<div class="glass-panel p-panel-padding rounded-[32px] group hover:bg-white/5 transition-all duration-500 reveal" style="transition-delay: 200ms;">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-8 border border-white/5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Kitchen Command</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                            Visual order management with intelligent pacing. Ensure every plate arrives at the peak of perfection.
+                        </p>
+<div class="h-1 w-0 bg-primary group-hover:w-full transition-all duration-500"></div>
+</div>
+<!-- Feature 3: AI Analytics -->
+<div class="glass-panel p-panel-padding rounded-[32px] group hover:bg-white/5 transition-all duration-500 reveal" style="transition-delay: 300ms;">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-8 border border-white/5 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="query_stats">query_stats</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">AI Analytics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                            Predictive inventory and labor forecasting. Data-driven insights that help you maintain your Michelin standards.
+                        </p>
+<div class="h-1 w-0 bg-primary group-hover:w-full transition-all duration-500"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Michelin Pricing Section -->
+<section class="py-32 px-margin-safe bg-surface-container-lowest relative overflow-hidden">
+<!-- Decorative light ray -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-24 reveal">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Select Your Tier</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Scaled for elite hospitality standards.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-8 items-stretch">
+<!-- Standard Tier -->
+<div class="flex-1 glass-panel p-panel-padding rounded-[40px] border border-white/5 flex flex-col reveal" style="transition-delay: 100ms;">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Essential</span>
+<div class="mb-8">
+<span class="font-display-lg text-display-lg text-on-surface">$299</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-6 flex-grow">
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Up to 5 POS Stations
+                            </li>
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Standard Inventory
+                            </li>
+<li class="flex items-center gap-3 text-body-md text-on-surface-variant/50">
+<span class="material-symbols-outlined">cancel</span>
+                                AI Forecasting
+                            </li>
+</ul>
+<button class="mt-12 w-full py-4 glass-panel border border-white/10 rounded-xl text-on-surface hover:bg-white/5 transition-all">Get Started</button>
+</div>
+<!-- Michelin Tier (Premium) -->
+<div class="flex-1 bg-surface-container-high p-[2px] rounded-[40px] shadow-[0_0_50px_rgba(255,183,125,0.1)] reveal" style="transition-delay: 200ms;">
+<div class="bg-surface-container-high h-full w-full rounded-[38px] p-panel-padding flex flex-col border-2 border-primary/30 relative">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary-container px-6 py-1 rounded-full font-label-sm text-label-sm font-bold uppercase tracking-widest">Most Prestigious</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-4">Michelin Edition</span>
+<div class="mb-8">
+<span class="font-display-lg text-display-lg text-on-surface">$899</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-6 flex-grow">
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Unlimited POS &amp; Mobile
+                                </li>
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Real-time Inventory AI
+                                </li>
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    24/7 Priority Concierge
+                                </li>
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    White-label Loyalty App
+                                </li>
+</ul>
+<button class="mt-12 w-full py-4 bg-primary text-on-primary-container rounded-xl font-bold neumorphic-button">Ascend to Michelin</button>
+</div>
+</div>
+<!-- Enterprise Tier -->
+<div class="flex-1 glass-panel p-panel-padding rounded-[40px] border border-white/5 flex flex-col reveal" style="transition-delay: 300ms;">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Corporate</span>
+<div class="mb-8">
+<span class="font-display-lg text-display-lg text-on-surface">Custom</span>
+</div>
+<ul class="space-y-6 flex-grow">
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Multi-location Sync
+                            </li>
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Custom ERP Integration
+                            </li>
+<li class="flex items-center gap-3 text-body-md">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+                                Dedicated Solutions Team
+                            </li>
+</ul>
+<button class="mt-12 w-full py-4 glass-panel border border-white/10 rounded-xl text-on-surface hover:bg-white/5 transition-all">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-margin-safe bg-surface overflow-hidden relative">
+<div class="max-w-5xl mx-auto glass-panel p-16 rounded-[48px] border border-white/10 text-center relative overflow-hidden reveal">
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-primary/20 blur-[100px] rounded-full"></div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-8">Ready to Elevate Your Service?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto">
+                    Join the ranks of the world's finest restaurants already using Epicure to master the art of the dining experience.
+                </p>
+<div class="flex flex-col md:flex-row justify-center gap-6">
+<button class="bg-primary text-on-primary-container px-12 py-5 rounded-2xl font-headline-md text-headline-md neumorphic-button">Get Started Today</button>
+<button class="glass-panel text-on-surface px-12 py-5 rounded-2xl border border-white/20 font-headline-md text-headline-md hover:bg-white/5">Schedule a Private View</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-20 px-margin-safe border-t border-white/5">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+<div class="col-span-1 md:col-span-2 space-y-6">
+<span class="font-headline-md text-headline-md text-primary font-black">Epicure RMS</span>
+<p class="text-on-surface-variant max-w-sm">The gold standard for fine dining digital management. Engineered with Michelin precision.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined" data-icon="public">public</span></a>
+<a class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined" data-icon="mail">mail</span></a>
+<a class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#"><span class="material-symbols-outlined" data-icon="chat">chat</span></a>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="font-headline-md text-[18px] text-on-surface">Product</h4>
+<ul class="space-y-4 text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">POS Terminal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Kitchen Live</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Staff Registry</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Inventory AI</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-headline-md text-[18px] text-on-surface">Support</h4>
+<ul class="space-y-4 text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Concierge Desk</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Docs</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Training Portal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Legal</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-20 mt-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+<span class="text-label-sm text-on-surface-variant/50">© 2024 EPICURE RESTAURANT MANAGEMENT SYSTEMS. ALL RIGHTS RESERVED.</span>
+<div class="flex gap-8 text-label-sm text-on-surface-variant/50 uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const parallax = document.querySelector('.parallax-bg');
+            let scrollPosition = window.pageYOffset;
+            parallax.style.transform = `translateY(${scrollPosition * 0.5}px) translateZ(-1px) scale(2)`;
+        });
+
+        // Hover tilt effect for pricing cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Epicure | Menu Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.7);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neumorphic-button {
+            box-shadow: -4px -4px 12px rgba(255, 183, 125, 0.05), 4px 4px 12px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        .neumorphic-button:active {
+            box-shadow: inset -2px -2px 6px rgba(255, 183, 125, 0.1), inset 2px 2px 6px rgba(0, 0, 0, 0.8);
+            transform: scale(0.98);
+        }
+        .inset-well {
+            box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.6), inset -1px -1px 4px rgba(255, 255, 255, 0.05);
+        }
+        .status-pulse {
+            position: relative;
+        }
+        .status-pulse::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            animation: pulse 2s infinite;
+            opacity: 0.6;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "primary-fixed-dim": "#ffb77d",
+                      "outline-variant": "#564334",
+                      "background": "#131313",
+                      "surface-container": "#201f1f",
+                      "on-secondary-fixed": "#261a00",
+                      "surface-dim": "#131313",
+                      "surface-container-highest": "#353534",
+                      "outline": "#a48c7a",
+                      "tertiary-fixed-dim": "#c8c7b8",
+                      "secondary-fixed": "#ffdfa0",
+                      "on-tertiary-fixed": "#1b1c13",
+                      "inverse-primary": "#904d00",
+                      "surface-container-low": "#1c1b1b",
+                      "on-surface": "#e5e2e1",
+                      "on-tertiary": "#303127",
+                      "surface-bright": "#3a3939",
+                      "secondary-fixed-dim": "#fbbc00",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-container": "#6d5000",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-container": "#3f3f34",
+                      "tertiary-container": "#abab9d",
+                      "primary": "#ffb77d",
+                      "on-primary-container": "#623200",
+                      "surface-container-high": "#2a2a2a",
+                      "on-background": "#e5e2e1",
+                      "tertiary-fixed": "#e4e3d4",
+                      "on-primary-fixed-variant": "#6e3900",
+                      "error": "#ffb4ab",
+                      "tertiary": "#c8c7b8",
+                      "primary-container": "#ff8c00",
+                      "on-surface-variant": "#ddc1ae",
+                      "on-primary": "#4d2600",
+                      "inverse-surface": "#e5e2e1",
+                      "surface": "#131313",
+                      "surface-tint": "#ffb77d",
+                      "on-tertiary-fixed-variant": "#47483c",
+                      "on-error": "#690005",
+                      "surface-variant": "#353534",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "primary-fixed": "#ffdcc3",
+                      "on-secondary": "#402d00",
+                      "secondary-container": "#ffbf00",
+                      "secondary": "#ffe2ab",
+                      "on-primary-fixed": "#2f1500",
+                      "inverse-on-surface": "#313030"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-gap": "16px",
+                      "panel-padding": "32px",
+                      "unit": "8px",
+                      "margin-safe": "40px"
+              },
+              "fontFamily": {
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-md": ["Sora"],
+                      "headline-lg-mobile": ["Sora"],
+                      "display-lg": ["Sora"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Sora"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="flex min-h-screen bg-surface-container-lowest">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col h-screen w-72 sticky left-0 top-0 border-r border-white/10 bg-surface-container-lowest/90 backdrop-blur-[40px] z-50">
+<div class="flex flex-col h-full py-8">
+<div class="px-8 mb-12">
+<span class="font-headline-md text-headline-md text-primary font-black">Epicure RMS</span>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-1 opacity-70">Michelin Edition</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-body-md text-body-md">Floor Plan</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">local_fire_department</span>
+<span class="font-body-md text-body-md">Live Kitchen</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</a>
+<a class="bg-primary/20 text-primary border-r-4 border-primary shadow-[inset_0_0_15px_rgba(255,183,125,0.2)] flex items-center gap-4 px-6 py-4" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-body-md text-body-md">Menu Manager</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-body-md text-body-md">Staff Registry</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-white/5 space-y-1">
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group hover:text-primary" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-grow min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="bg-surface/80 backdrop-blur-[24px] border-b border-white/10 docked full-width top-0 z-40 sticky h-20 w-full flex justify-between items-center px-margin-safe">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-md text-headline-md md:text-headline-lg font-bold tracking-tighter text-primary">Menu Management</h1>
+<div class="hidden md:flex items-center gap-8 ml-12">
+<button class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md">All Items</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md">Active Menu</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md">Archived</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-6 py-2 w-64 inset-well focus:ring-1 focus:ring-primary text-body-md text-on-surface" placeholder="Search culinary items..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-all text-on-surface-variant"><span class="material-symbols-outlined">notifications</span></button>
+<div class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 overflow-hidden">
+<img alt="Executive Chef Profile" class="w-full h-full object-cover" data-alt="A portrait of a distinguished executive chef in a pristine white uniform, standing in a high-tech stainless steel professional kitchen. The lighting is dramatic and cinematic, highlighting the chef's expertise and focus. The background shows blurred high-end culinary equipment and warm amber glows from stoves, perfectly matching the premium dark-mode aesthetic of the application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbWwHkIU0JSK7NkPS3bf2fWmztWBLksHcgNgbUzO9G15zA9G_yCNmdOx6qf6R7upVjlnFFPIX0vNHtnTzpjJ7zRKIkP2pc_pjcI10UT6rXxq-wPdpZvOTnrnQ4uko1dUuBttii0u6CKVeonEcFXgqCtd-06XvOrJqyTKfEpU3j77ji0KsOGvtoAnRYFi1oKQW16Bi4OvJz4mr8ujQNV7ase7fjdeR6uAQtx-bSVhgjF7kYCWfmVmT-ng37C4LVRu5uYgif2DN4LvI"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 md:p-12 max-w-[1600px] mx-auto w-full">
+<!-- Category Tabs -->
+<div class="flex flex-wrap items-center gap-3 mb-12">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-bold shadow-lg shadow-primary/20 font-label-sm text-label-sm">ALL DISHES</button>
+<button class="px-6 py-2.5 rounded-full glass-panel border border-white/10 text-on-surface-variant hover:border-primary/50 transition-all font-label-sm text-label-sm">STARTERS</button>
+<button class="px-6 py-2.5 rounded-full glass-panel border border-white/10 text-on-surface-variant hover:border-primary/50 transition-all font-label-sm text-label-sm">MAIN COURSE</button>
+<button class="px-6 py-2.5 rounded-full glass-panel border border-white/10 text-on-surface-variant hover:border-primary/50 transition-all font-label-sm text-label-sm">DESSERTS</button>
+<button class="px-6 py-2.5 rounded-full glass-panel border border-white/10 text-on-surface-variant hover:border-primary/50 transition-all font-label-sm text-label-sm">WINE CELLAR</button>
+<button class="ml-auto flex items-center gap-2 text-primary font-bold font-label-sm text-label-sm hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined">add_circle</span>
+                    NEW CATEGORY
+                </button>
+</div>
+<!-- Masonry Grid of Menu Items -->
+<div class="masonry-grid">
+<!-- Item 1: Truffle Risotto -->
+<div class="masonry-item glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-primary/30 transition-all duration-500 shadow-xl shadow-black/40">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Black Truffle Risotto" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A gourmet presentation of creamy black truffle risotto served in a dark ceramic bowl. The dish is garnished with paper-thin slices of fresh truffle and micro-greens. The scene is lit with soft, warm side lighting that emphasizes texture and steam. The background is a dark, luxury dining table with polished silver cutlery, reflecting the elegant and cinematic mood of Epicure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBbdIeaDjf0gAA5Ioy2PAU8OMRGbMDY06RIuisLBCQu4MilD3Rn2GA71nJd8mO2Nm_PX7MEScyu0eSy8EYTvGl1RdLTh-jWyKtotXsHzNSAtkK_Te8agjTg8dNfsFPNlo6tcpKF5xEmrPLQ7p6Iroeof5l3Zyx5kG32bAyveZer-MJpEKAhwKc7EXlCUm8T0wU2jIm2f8WQ7exS2Mex0dFTnFgtFt36qMOid1C_4icCzsnfK-0qV23HTjMuwUaaI_MtBM61ubQVv8"/>
+<div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary status-pulse"></span>
+<span class="font-label-sm text-label-sm text-white">LIVE</span>
+</div>
+<div class="absolute top-4 right-4 flex gap-2">
+<button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-primary transition-colors group/btn">
+<span class="material-symbols-outlined text-white text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Black Truffle Risotto</h3>
+<span class="font-headline-md text-headline-md text-primary">$42.00</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6 line-clamp-2">Carnaroli rice, 24-month aged parmesan, fresh seasonal black truffles, forest mushroom foam.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm mb-1 uppercase tracking-widest">STOCK LEVEL</span>
+<div class="w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">timer</span>
+<span class="font-body-md text-body-md text-on-surface">18-22m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Wagyu Steak -->
+<div class="masonry-item glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-primary/30 transition-all duration-500 shadow-xl shadow-black/40">
+<div class="relative h-80 w-full overflow-hidden">
+<img alt="A5 Wagyu Beef" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A perfectly seared slice of A5 Wagyu beef resting on a slate plate. The marbling is exquisite, and the crust is charred to perfection. Flaky sea salt and a sprig of charred rosemary are placed artistically. The background is a moody, high-end restaurant kitchen with cool blue and warm orange atmospheric lighting, emphasizing a futuristic fine-dining aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd5EQZMEFPZIMHcoUw2T7ZWRBG5D48woM9enEXtHLoXbb7N6kgRDmVWM3YXAhePakypat-fsbLFpyLnNPDJ6DfJgPMOaG2rbDBEx7XGoLTZ8tyx53tq9D9bL7z67qd6jH5kZCovEE3LxrJm02JwNW6hbDRAdjNs3peyhETCOTvZijWvw3xXxf6GfRTRkmA4lejieTwgKLQ3-Ej9JW8p9beCFmVRvX3EQpSrvbknN_UUoRHPRzLnGHcmYZXxuzumL15UIj_jIkPx7A"/>
+<div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary status-pulse"></span>
+<span class="font-label-sm text-label-sm text-white">LOW STOCK</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">A5 Wagyu Striploin</h3>
+<span class="font-headline-md text-headline-md text-primary">$185.00</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6">Miyazaki Prefecture A5 grade, smoked sea salt, roasted bone marrow jus, fermented garlic.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">GF</span>
+<span class="px-2 py-1 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">PREMIUM</span>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm mb-1 uppercase tracking-widest">STOCK LEVEL</span>
+<div class="w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-1/4 h-full bg-secondary"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 UNITS LEFT</span>
+</div>
+</div>
+</div>
+<!-- Item 3: Golden Scallops -->
+<div class="masonry-item glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-primary/30 transition-all duration-500 shadow-xl shadow-black/40">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Pan Seared Scallops" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Hokkaido sea scallops pan-seared to a golden brown, arranged elegantly on a white porcelain dish with vibrant green pea puree and foam. Edible flowers add a touch of delicate color. The shot is high-contrast with dark shadows and bright highlights, creating a luxurious and crisp visual style suitable for a Michelin-starred menu interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdpkQwy_4LolfjhJEfpSPXM2i6TxpAndoW7tAG-d0bQ3GzZ_CiPrKBiWZOxj2myTHCCR960rkoAreYOG21zFU7QfAff3YimojJ084fqergWFNc-EwBRnj6FQKpKtuVx-MBQswrBOWDPuFDh5YVUZ37-4GGYa2B1X1O-acsxmzcLsaUHZGH1C28EmKM5PVQy-7fVarjBkg69sUD0q_pa9D9Zqsw62AMaaJmNQ6YcdJGlHsN7XulagoIGCwtkhOxHDGAHuweEH-amX0"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Pan-Seared Scallops</h3>
+<span class="font-headline-md text-headline-md text-primary">$38.00</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6">Hokkaido sea scallops, cauliflower silk, chorizo crumble, lemon verbena oil.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm mb-1 uppercase tracking-widest">STOCK LEVEL</span>
+<div class="w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-full h-full bg-tertiary"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Ready</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4: Chocolate Sphere -->
+<div class="masonry-item glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-primary/30 transition-all duration-500 shadow-xl shadow-black/40">
+<div class="relative h-96 w-full overflow-hidden">
+<img alt="Chocolate Sphere" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A stunning dessert consisting of a dark chocolate sphere being melted by warm salted caramel sauce poured over it. Inside, vanilla bean gelato and gold leaf are revealed. The lighting is focused and warm, capturing the fluidity of the caramel. The overall aesthetic is dark and opulent, emphasizing the premium quality of the Epicure dessert experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7GA2tN6K2k3KFsmdOqt3zLQpCZCmTvjBqkEK_vJHOLCLNwemS5445G4pH7Oy2ag9uXMn1Nfc5G1u1P6cRIaCElMxFWj_mim5AYCEjCmifnpVow-F8RLUJ0uwD2oIz5fWwuWrVESpw1uAxbOFn-DhT_-GHkMLPbg1nDIb9JexrpcYSNKj2NRwuyWiNoYn-xiPdsTLV5_b1gHmk6Gx1lFStpO0DaPAsDCCnMrpc99suWjrnb8C7K99MLetPgfuAOobA2vXGcG8eMwo"/>
+<div class="absolute bottom-4 left-4 right-4 bg-black/40 backdrop-blur-xl p-3 rounded-lg border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<p class="text-white font-label-sm text-label-sm text-center">MOST POPULAR THIS WEEK</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">The Golden Sphere</h3>
+<span class="font-headline-md text-headline-md text-primary">$24.00</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6">Valrhona dark chocolate shell, 24k gold leaf, Tahitian vanilla bean heart, warm salted caramel.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm mb-1 uppercase tracking-widest">STOCK LEVEL</span>
+<div class="w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-primary"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">STABLE</span>
+</div>
+</div>
+</div>
+<!-- Item 5: Lobster Tail -->
+<div class="masonry-item glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-primary/30 transition-all duration-500 shadow-xl shadow-black/40">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Poached Lobster" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Butter-poached Atlantic lobster tail served with a saffron-infused bisque and baby heirloom vegetables. The dish is presented on a minimalist dark plate, reflecting ambient light from the high-end kitchen. The colors are rich oranges, deep blacks, and subtle greens, perfectly aligned with the cinematic and tactile design of the Epicure management system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7bkSOi_5m0_Dwf5oRviDUQd2hWAXsQc4awvdEIeoVNc-8bvfNaLk_JO3OL26IXbLcszk_AU7aWzv3W0IeehQ3lT4fDt5DggKEQQyAmknupifouPa3vUrNyfOfZoaIM4y6_5OB0d6u168FxhrK8lMHijRiFur6-8eh0CDNVDnvgL4AmnKVGg7qNcantKNiS64ebY1Z7pWV26nERxDASFNoQLpFiePrxadmaH7TBbY1hG8-5PxLLlxEB0ByRvPOnZBahPE9RK8oROg"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Saffron Poached Lobster</h3>
+<span class="font-headline-md text-headline-md text-primary">$68.00</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6">Butter-poached Atlantic lobster, saffron bisque, compressed cucumber, sea urchin emulsion.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-label-sm text-label-sm mb-1 uppercase tracking-widest">STOCK LEVEL</span>
+<div class="w-32 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 UNITS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Edit Panel -->
+<div class="fixed right-8 bottom-8 w-96 glass-panel rounded-2xl shadow-2xl shadow-black border border-white/10 p-8 transform translate-y-4 opacity-0 pointer-events-none transition-all duration-500 z-50" id="edit-panel">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface">Edit Item</h2>
+<button class="text-on-surface-variant hover:text-white transition-colors" onclick="togglePanel()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest">DISH NAME</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-3 inset-well focus:ring-1 focus:ring-primary text-body-md text-on-surface" type="text" value="Black Truffle Risotto"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest">PRICE ($)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-3 inset-well focus:ring-1 focus:ring-primary text-body-md text-on-surface" type="number" value="42.00"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest">EST. TIME (M)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-3 inset-well focus:ring-1 focus:ring-primary text-body-md text-on-surface" type="number" value="20"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest">CURRENT STOCK</label>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center neumorphic-button"><span class="material-symbols-outlined">remove</span></button>
+<span class="flex-grow text-center font-headline-md text-headline-md">15</span>
+<button class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center neumorphic-button"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+<div class="pt-4 space-y-3">
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-xl neumorphic-button flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                    PUBLISH CHANGES
+                </button>
+<button class="w-full py-4 bg-surface-container-highest text-on-surface font-bold rounded-xl border border-white/5 hover:bg-white/5 transition-all">
+                    ARCHIVE ITEM
+                </button>
+</div>
+</div>
+</div>
+<!-- Floating Action Button for Adding New Item -->
+<button class="fixed right-10 bottom-10 w-16 h-16 rounded-full bg-primary text-on-primary shadow-2xl shadow-primary/40 flex items-center justify-center neumorphic-button hover:scale-110 transition-transform z-40" onclick="togglePanel()">
+<span class="material-symbols-outlined scale-125">add</span>
+</button>
+<script>
+        let isPanelOpen = false;
+        function togglePanel() {
+            const panel = document.getElementById('edit-panel');
+            if (isPanelOpen) {
+                panel.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+                isPanelOpen = false;
+            } else {
+                panel.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+                isPanelOpen = true;
+            }
+        }
+
+        // Atmosphere Effect: Subtle cursor glow
+        const glow = document.createElement('div');
+        glow.style.position = 'fixed';
+        glow.style.width = '600px';
+        glow.style.height = '600px';
+        glow.style.background = 'radial-gradient(circle, rgba(255,183,125,0.03) 0%, rgba(0,0,0,0) 70%)';
+        glow.style.borderRadius = '50%';
+        glow.style.pointerEvents = 'none';
+        glow.style.zIndex = '1';
+        glow.style.transform = 'translate(-50%, -50%)';
+        document.body.appendChild(glow);
+
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body></html>

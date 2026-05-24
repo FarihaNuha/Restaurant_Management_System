@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Epicure | Live Kitchen KDS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-surface-variant": "#ddc1ae", surface: "#131313", "secondary-container": "#ffbf00", "tertiary-container": "#abab9d", "surface-container-low": "#1c1b1b", "surface-dim": "#131313", error: "#ffb4ab", primary: "#ffb77d", "on-tertiary-container": "#3f3f34", "secondary-fixed-dim": "#fbbc00", "on-tertiary": "#303127", "on-primary-fixed": "#2f1500", tertiary: "#c8c7b8", "on-primary-container": "#623200", "surface-container-highest": "#353534", "secondary-fixed": "#ffdfa0", "inverse-primary": "#904d00", "surface-variant": "#353534", "outline-variant": "#564334", "on-secondary-fixed-variant": "#5c4300", "on-primary-fixed-variant": "#6e3900", background: "#131313", "tertiary-fixed": "#e4e3d4", "inverse-on-surface": "#313030", "primary-fixed-dim": "#ffb77d", "primary-container": "#ff8c00", "on-background": "#e5e2e1", "on-secondary": "#402d00", outline: "#a48c7a", "on-error": "#690005", "on-primary": "#4d2600", "surface-container-lowest": "#0e0e0e", "inverse-surface": "#e5e2e1", "on-secondary-container": "#6d5000", "surface-container": "#201f1f", "on-error-container": "#ffdad6", "on-surface": "#e5e2e1", "error-container": "#93000a", "tertiary-fixed-dim": "#c8c7b8", "on-tertiary-fixed": "#1b1c13", "on-tertiary-fixed-variant": "#47483c", secondary: "#ffe2ab", "surface-tint": "#ffb77d", "on-secondary-fixed": "#261a00", "surface-container-high": "#2a2a2a", "surface-bright": "#3a3939", "primary-fixed": "#ffdcc3"}, spacing: {unit: "8px", "margin-safe": "40px", gutter: "24px", "panel-padding": "32px", "stack-gap": "16px"}, fontFamily: {"headline-md": ["Sora"], "headline-lg": ["Sora"], "display-lg": ["Sora"], "body-lg": ["Inter"], "body-md": ["Inter"], "label-sm": ["JetBrains Mono"], headline: ["Sora"], display: ["Sora"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}}}};</script>
+<style>
+    .glass-card {
+      backdrop-filter: blur(24px);
+      background: rgba(25, 25, 25, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.7);
+    }
+    .pulse-urgent {
+      animation: pulse-red 2s infinite ease-in-out;
+    }
+    @keyframes pulse-red {
+      0% { box-shadow: 0 0 0 0 rgba(255, 134, 122, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 134, 122, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 134, 122, 0); }
+    }
+    .swipe-area {
+      background: linear-gradient(90deg, rgba(255, 183, 125, 0.1) 0%, rgba(255, 183, 125, 0.02) 100%);
+      transition: all 0.3s ease;
+    }
+    .swipe-area:active .swipe-handle {
+      transform: translateX(200px);
+    }
+    .order-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .custom-checkbox:checked {
+      background-color: #ffb77d;
+      border-color: #ffb77d;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-72 sticky left-0 top-0 border-r border-white/10 bg-surface-container-lowest/90 backdrop-blur-[40px] flex flex-col py-8 z-50">
+<div class="px-8 mb-12">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary scale-125" data-icon="restaurant">restaurant</span>
+<h1 class="font-headline-md text-headline-md text-primary font-black">Epicure RMS</h1>
+</div>
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant opacity-60">Michelin Edition</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-transform group-hover:translate-x-1">Dashboard</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="grid_view">grid_view</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-transform group-hover:translate-x-1">Floor Plan</span>
+</a>
+<a class="bg-primary/20 text-primary border-r-4 border-primary shadow-[inset_0_0_15px_rgba(255,183,125,0.2)] flex items-center gap-4 px-6 py-4" href="#">
+<span class="material-symbols-outlined" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-body-md text-body-md font-bold">Live Kitchen</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-transform group-hover:translate-x-1">Inventory</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-transform group-hover:translate-x-1">Menu Manager</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="badge">badge</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-transform group-hover:translate-x-1">Staff Registry</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-2 border-t border-white/5 pt-6">
+<div class="flex items-center gap-3 px-2 mb-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant border border-primary/20 flex items-center justify-center overflow-hidden">
+<img alt="Chef Profile" class="w-full h-full object-cover" data-alt="A professional executive chef in a clean white uniform and tall toque, captured in a high-contrast cinematic portrait. The lighting is dramatic, highlighting the chef's focused expression. The background is a dark, sleek modern kitchen with stainless steel accents and subtle warm orange glows, fitting the Epicure brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ6fYZFXvoYFdkb4xGCBELeC_uD4tQXHcFhMyY1u_pmPXYTRa-sNw8XdVHwoXFO96ylh5bGlLcufTOUBRU-QglIEkZr5EFpovGZL1sEPhjF-GkArSthDHQcBUdnxsG8A4L4ADgVOVcaPeReNxF6AjkGCZsGvWRKi8DD0YcBptO72MMH2MYAuZHyRj8q-oaFqilvisXSKxaDwReO3UUk7mEFCQG6-sHjNu3e85FtUFLcXtjnW3Ubje7HYvHY1AZ9s8NaNKgsl6p9cU"/>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-bold">Chef Marco</p>
+<p class="text-[10px] uppercase tracking-widest text-primary">Head of Service</p>
+</div>
+</div>
+<a class="text-on-surface-variant flex items-center gap-4 px-2 py-2 hover:text-primary transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-4 px-2 py-2 hover:text-error transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-hidden bg-surface">
+<!-- TopAppBar Anchor -->
+<header class="flex justify-between items-center px-margin-safe h-20 w-full bg-surface/80 backdrop-blur-[24px] border-b border-white/10 z-40">
+<div class="flex items-center gap-8">
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold tracking-tighter">Live Kitchen</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full border border-white/5">
+<span class="w-2 h-2 rounded-full bg-primary pulse-urgent"></span>
+<span class="font-label-sm text-on-surface">14 Active Orders</span>
+</div>
+<div class="flex items-center gap-2 bg-error/10 px-4 py-2 rounded-full border border-error/20">
+<span class="w-2 h-2 rounded-full bg-error pulse-urgent"></span>
+<span class="font-label-sm text-error">3 Delayed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center bg-surface-container-low border border-white/5 rounded-xl px-4 py-2">
+<span class="material-symbols-outlined text-on-surface-variant mr-3" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md text-on-surface w-48 placeholder:text-on-surface-variant/40" placeholder="Search order or item..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg transition-all"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg transition-all"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg transition-all"><span class="material-symbols-outlined" data-icon="apps">apps</span></button>
+</div>
+</div>
+</header>
+<!-- Main Content Area: KDS Grid -->
+<section class="flex-1 overflow-y-auto p-margin-safe custom-scrollbar">
+<div class="order-card-grid">
+<!-- Order Card 1: Urgent -->
+<div class="glass-card flex flex-col rounded-2xl overflow-hidden border border-white/5">
+<div class="p-6 border-b border-white/5 bg-error/10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label-sm text-error uppercase tracking-widest block mb-1">Dine-In</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Order #2408</h3>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-error font-bold block pulse-urgent rounded-lg px-2 py-1 bg-error/20">18:42</span>
+<span class="font-label-sm text-on-surface-variant">Table 12 • 4 Guests</span>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 space-y-4">
+<div class="flex items-start gap-4 group">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">2x Wagyu Beef Tartare</span>
+<span class="font-label-sm text-on-surface-variant">Apps</span>
+</div>
+<p class="text-secondary text-body-md mt-1 italic">Note: No capers, extra truffle</p>
+</div>
+</div>
+<div class="flex items-start gap-4 group">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">1x Miso Glazed Black Cod</span>
+<span class="font-label-sm text-on-surface-variant">Mains</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4 group">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">1x Dry Aged Ribeye</span>
+<span class="font-label-sm text-on-surface-variant">Mains</span>
+</div>
+<p class="text-on-surface-variant text-body-md mt-1 italic">Medium Rare</p>
+</div>
+</div>
+</div>
+<!-- Swipe to Complete -->
+<div class="p-4 swipe-area border-t border-white/5 cursor-pointer relative group">
+<div class="flex justify-center items-center h-16 rounded-xl border border-white/10 overflow-hidden relative">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Swipe to Complete</span>
+<div class="swipe-handle absolute left-1 top-1 bottom-1 w-20 bg-primary rounded-lg flex items-center justify-center transition-transform duration-300 ease-out shadow-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Card 2: Normal -->
+<div class="glass-card flex flex-col rounded-2xl overflow-hidden border border-white/5">
+<div class="p-6 border-b border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label-sm text-primary uppercase tracking-widest block mb-1">Delivery</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Order #2409</h3>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-on-surface font-bold block">06:12</span>
+<span class="font-label-sm text-on-surface-variant">UberEats • 2 Items</span>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 space-y-4">
+<div class="flex items-start gap-4">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">4x Lobster Slider Duo</span>
+<span class="font-label-sm text-on-surface-variant">Appetizers</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">1x Truffle Fries Large</span>
+<span class="font-label-sm text-on-surface-variant">Sides</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Swipe to Complete -->
+<div class="p-4 swipe-area border-t border-white/5 cursor-pointer relative group">
+<div class="flex justify-center items-center h-16 rounded-xl border border-white/10 overflow-hidden relative">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Swipe to Complete</span>
+<div class="swipe-handle absolute left-1 top-1 bottom-1 w-20 bg-primary rounded-lg flex items-center justify-center transition-transform duration-300 ease-out shadow-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="double_arrow">double_arrow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Card 3: New -->
+<div class="glass-card flex flex-col rounded-2xl overflow-hidden border border-white/5 scale-[1.02] shadow-[0_0_40px_rgba(255,183,125,0.15)] ring-1 ring-primary/30">
+<div class="p-6 border-b border-white/5 bg-primary/5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-primary uppercase tracking-widest">Dine-In</span>
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-[10px] uppercase font-bold">New</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Order #2410</h3>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-on-surface font-bold block">01:45</span>
+<span class="font-label-sm text-on-surface-variant">Table 04 • 2 Guests</span>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 space-y-4">
+<div class="flex items-start gap-4">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">1x Wild Mushroom Risotto</span>
+<span class="font-label-sm text-on-surface-variant">Main</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">1x Roasted Branzino</span>
+<span class="font-label-sm text-on-surface-variant">Main</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Swipe to Complete -->
+<div class="p-4 swipe-area border-t border-white/5 cursor-pointer relative group">
+<div class="flex justify-center items-center h-16 rounded-xl border border-white/10 overflow-hidden relative">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Swipe to Complete</span>
+<div class="swipe-handle absolute left-1 top-1 bottom-1 w-20 bg-primary rounded-lg flex items-center justify-center transition-transform duration-300 ease-out shadow-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Card 4: Normal -->
+<div class="glass-card flex flex-col rounded-2xl overflow-hidden border border-white/5 opacity-80">
+<div class="p-6 border-b border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Dine-In</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Order #2407</h3>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-on-surface font-bold block">12:30</span>
+<span class="font-label-sm text-on-surface-variant">Table 18 • 6 Guests</span>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 space-y-4">
+<div class="flex items-start gap-4">
+<input checked="" class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1 opacity-50">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold line-through">3x Burrata Plate</span>
+<span class="font-label-sm text-on-surface-variant">Apps</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<input class="mt-1 w-6 h-6 rounded border-white/10 bg-surface-container-highest text-primary focus:ring-primary focus:ring-offset-surface custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-lg text-body-lg text-on-surface font-bold">6x Signature Sea Bass</span>
+<span class="font-label-sm text-on-surface-variant">Mains</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Swipe to Complete -->
+<div class="p-4 swipe-area border-t border-white/5 cursor-pointer relative group">
+<div class="flex justify-center items-center h-16 rounded-xl border border-white/10 overflow-hidden relative">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Swipe to Complete</span>
+<div class="swipe-handle absolute left-1 top-1 bottom-1 w-20 bg-primary rounded-lg flex items-center justify-center transition-transform duration-300 ease-out shadow-lg">
+<span class="material-symbols-outlined text-on-primary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- KDS Footer Status -->
+<footer class="h-16 bg-surface-container-lowest border-t border-white/5 px-margin-safe flex items-center justify-between">
+<div class="flex gap-8">
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant font-label-sm">Average Prep Time:</span>
+<span class="text-primary font-label-sm font-bold">14m 20s</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant font-label-sm">Kitchen Capacity:</span>
+<div class="w-32 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+<span class="text-on-surface font-label-sm">65%</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-high text-on-surface px-6 py-2 rounded-lg border border-white/5 font-label-sm hover:bg-surface-variant transition-all">Recall Last Order</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">End Service</button>
+</div>
+</footer>
+</main>
+<!-- Visual Polish Scripts -->
+<script>
+    // Interaction logic for swipe behavior simulation
+    document.querySelectorAll('.swipe-area').forEach(area => {
+      let isSwiping = false;
+      let startX = 0;
+      const handle = area.querySelector('.swipe-handle');
+      const text = area.querySelector('span');
+
+      area.addEventListener('mousedown', (e) => {
+        isSwiping = true;
+        startX = e.clientX;
+        handle.classList.remove('transition-transform');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isSwiping) return;
+        const delta = Math.max(0, Math.min(e.clientX - startX, 240));
+        handle.style.transform = `translateX(${delta}px)`;
+        text.style.opacity = 1 - (delta / 200);
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!isSwiping) return;
+        isSwiping = false;
+        handle.classList.add('transition-transform');
+        
+        const delta = e.clientX - startX;
+        if (delta > 180) {
+          // Success Action
+          area.closest('.glass-card').style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+          area.closest('.glass-card').style.opacity = '0';
+          area.closest('.glass-card').style.transform = 'translateY(-20px) scale(0.95)';
+          setTimeout(() => {
+            area.closest('.glass-card').remove();
+          }, 500);
+        } else {
+          // Reset
+          handle.style.transform = 'translateX(0px)';
+          text.style.opacity = '1';
+        }
+      });
+    });
+
+    // Checkbox interaction: Strike through text
+    document.querySelectorAll('.custom-checkbox').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const itemText = e.target.closest('.group').querySelector('.flex-1');
+        if(e.target.checked) {
+          itemText.classList.add('opacity-40');
+          itemText.querySelector('.text-on-surface').classList.add('line-through');
+        } else {
+          itemText.classList.remove('opacity-40');
+          itemText.querySelector('.text-on-surface').classList.remove('line-through');
+        }
+      });
+    });
+  </script>
+</body></html>

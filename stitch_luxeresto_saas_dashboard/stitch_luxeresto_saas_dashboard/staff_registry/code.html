@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Epicure | Staff Registry &amp; RMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(32, 31, 31, 0.4);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .neumorphic-button {
+            box-shadow: -2px -2px 10px rgba(255, 183, 125, 0.1), 5px 5px 15px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neumorphic-button:active {
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.8), inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+            transform: scale(0.98);
+        }
+
+        .pulse-orange {
+            box-shadow: 0 0 0 0 rgba(255, 183, 125, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 183, 125, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 183, 125, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 183, 125, 0); }
+        }
+
+        .ledger-row {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(200, 199, 184, 0.1);
+        }
+
+        .ledger-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+            backdrop-filter: blur(10px);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "error-container": "#93000a",
+                "primary-fixed-dim": "#ffb77d",
+                "outline-variant": "#564334",
+                "background": "#131313",
+                "surface-container": "#201f1f",
+                "on-secondary-fixed": "#261a00",
+                "surface-dim": "#131313",
+                "surface-container-highest": "#353534",
+                "outline": "#a48c7a",
+                "tertiary-fixed-dim": "#c8c7b8",
+                "secondary-fixed": "#ffdfa0",
+                "on-tertiary-fixed": "#1b1c13",
+                "inverse-primary": "#904d00",
+                "surface-container-low": "#1c1b1b",
+                "on-surface": "#e5e2e1",
+                "on-tertiary": "#303127",
+                "surface-bright": "#3a3939",
+                "secondary-fixed-dim": "#fbbc00",
+                "on-error-container": "#ffdad6",
+                "on-secondary-container": "#6d5000",
+                "surface-container-lowest": "#0e0e0e",
+                "on-tertiary-container": "#3f3f34",
+                "tertiary-container": "#abab9d",
+                "primary": "#ffb77d",
+                "on-primary-container": "#623200",
+                "surface-container-high": "#2a2a2a",
+                "on-background": "#e5e2e1",
+                "tertiary-fixed": "#e4e3d4",
+                "on-primary-fixed-variant": "#6e3900",
+                "error": "#ffb4ab",
+                "tertiary": "#c8c7b8",
+                "primary-container": "#ff8c00",
+                "on-surface-variant": "#ddc1ae",
+                "on-primary": "#4d2600",
+                "inverse-surface": "#e5e2e1",
+                "surface": "#131313",
+                "surface-tint": "#ffb77d",
+                "on-tertiary-fixed-variant": "#47483c",
+                "on-error": "#690005",
+                "surface-variant": "#353534",
+                "on-secondary-fixed-variant": "#5c4300",
+                "primary-fixed": "#ffdcc3",
+                "on-secondary": "#402d00",
+                "secondary-container": "#ffbf00",
+                "secondary": "#ffe2ab",
+                "on-primary-fixed": "#2f1500",
+                "inverse-on-surface": "#313030"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "stack-gap": "16px",
+                "panel-padding": "32px",
+                "unit": "8px",
+                "margin-safe": "40px"
+            },
+            "fontFamily": {
+                "label-sm": ["JetBrains Mono"],
+                "headline-md": ["Sora"],
+                "headline-lg-mobile": ["Sora"],
+                "display-lg": ["Sora"],
+                "body-md": ["Inter"],
+                "headline-lg": ["Sora"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Integration -->
+<aside class="hidden md:flex flex-col h-screen w-72 sticky left-0 top-0 border-r border-white/10 bg-surface-container-lowest/90 backdrop-blur-[40px] z-50">
+<div class="px-8 py-10">
+<h1 class="font-headline-md text-headline-md text-primary font-black">Epicure RMS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Michelin Edition</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<div class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</div>
+<div class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+<span class="font-body-md text-body-md">Floor Plan</span>
+</div>
+<div class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary">local_fire_department</span>
+<span class="font-body-md text-body-md">Live Kitchen</span>
+</div>
+<div class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</div>
+<div class="text-on-surface-variant flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition-all duration-300 group cursor-pointer">
+<span class="material-symbols-outlined group-hover:text-primary">restaurant_menu</span>
+<span class="font-body-md text-body-md">Menu Manager</span>
+</div>
+<!-- Active State: Staff Registry -->
+<div class="bg-primary/20 text-primary border-r-4 border-primary shadow-[inset_0_0_15px_rgba(255,183,125,0.2)] flex items-center gap-4 px-6 py-4 cursor-default">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-body-md text-body-md font-bold">Staff Registry</span>
+</div>
+</nav>
+<div class="p-8 border-t border-white/5 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/30">
+<img alt="Epicure Admin" data-alt="A sophisticated close-up portrait of a professional executive chef in a high-end restaurant kitchen. The lighting is cinematic with deep shadows and warm highlights, reflecting a Michelin-star environment. The chef wears a pristine white coat and possesses a confident, expert demeanor. The overall aesthetic is elegant and focused, aligning with a premium matte black and amber digital design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnEJ8-d5ji8DTYynFZId1jYoM3uwwCgIo1BygNxkl-Vy9HcAEUX_6Npf9JfPzigAxFxppnjkZV8PcgZnGJ7twJDqdd9P4kb3a9RaHtosIswsT2O27PQp2QOAhGMRMXZ9YM4Tb9bKX-OgaEFQ6mlo_S_NI720sJ4tjTATgIFnUIMCmq9jyhDKUtj5My3vNmKuzj935TheXtnF7wZJVnnV-CjYUEP1e6k7eBeHqC3-WAPwsrEdPUgeYUFXXlbSRWMbsY6omij5nwAWM"/>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold">Admin</p>
+<p class="font-label-sm text-label-sm text-primary">Director</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant hover:text-error transition-colors cursor-pointer pt-4">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Sign Out</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto">
+<!-- TopAppBar Integration -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-[24px] border-b border-white/10 h-20 w-full px-margin-safe flex justify-between items-center">
+<div class="flex items-center gap-8">
+<h2 class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">Staff Registry</h2>
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-6 py-2 border border-white/5 focus-within:border-primary/40 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant mr-3">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-64 placeholder-on-surface-variant/50" placeholder="Search employee or shift..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-all duration-300 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full pulse-orange"></span>
+</button>
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant">apps</span>
+</button>
+</div>
+<button class="hidden sm:flex neumorphic-button bg-primary text-on-primary font-bold px-6 py-2.5 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-body-md">Onboard Staff</span>
+</button>
+</div>
+</header>
+<div class="p-margin-safe space-y-stack-gap">
+<!-- Quick Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass-panel p-panel-padding rounded-xl group hover:border-primary/20 transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-primary font-label-sm text-label-sm">+2 New</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-1">Total Staff</p>
+<h3 class="font-display-lg text-display-lg">42</h3>
+</div>
+<div class="glass-panel p-panel-padding rounded-xl group hover:border-primary/20 transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-secondary-container/10 text-secondary-fixed">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="text-secondary-fixed font-label-sm text-label-sm">Live</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-1">On Shift Now</p>
+<h3 class="font-display-lg text-display-lg">18</h3>
+</div>
+<div class="glass-panel p-panel-padding rounded-xl group hover:border-primary/20 transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-tertiary-container/10 text-tertiary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="text-tertiary font-label-sm text-label-sm">98% Goal</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-1">Efficiency Index</p>
+<h3 class="font-display-lg text-display-lg">94<span class="text-headline-md">%</span></h3>
+</div>
+<div class="glass-panel p-panel-padding rounded-xl group hover:border-primary/20 transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-error-container/10 text-error">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-error font-label-sm text-label-sm">Monthly</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md mb-1">Labor Cost</p>
+<h3 class="font-display-lg text-display-lg">22<span class="text-headline-md">%</span></h3>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-gap">
+<!-- Employee Cards Section -->
+<section class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Employee Roster</h3>
+<div class="flex gap-2">
+<button class="p-2 glass-panel rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary">filter_list</span>
+</button>
+<button class="p-2 glass-panel rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary">sort</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Employee Card 1 -->
+<div class="glass-panel p-6 rounded-xl flex items-start gap-4 hover:translate-y-[-4px] transition-transform duration-300">
+<div class="relative">
+<img alt="Julian Vane" class="w-20 h-20 rounded-lg object-cover border border-white/10" data-alt="A professional headshot of a head chef in a high-end restaurant, wearing a crisp dark apron. The background shows a blurred, high-tech kitchen with amber accent lighting. The chef has a disciplined and artistic expression. The photography style is moody and cinematic, emphasizing texture and a premium digital management system aesthetic with deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCldvchwjaEInIwh5XU0jY-xp3CdDvVmfPymWM116rQRK9MsFh8AIsIxsC42JmqK0DdQEU554TlcvC0zpAiRIUEwGlbkiXlrF6_f6CdCzAyoMgzE3u_lT8f2MQkMbJYf3-ndyZIgw_QWbUYCJva1Xy65fVvzAm8K8Z-xJK3FiQjO9w0s3FH3S29hwR7jFtT10tEFZqboYPP-pgUQK3_3f4Q356IL0K6yYy1BTNSHuhP4zZo3O4gu3UtBarEq_nso--KZB43KS9RC3s"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-primary rounded-full border-2 border-surface pulse-orange"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-headline-md text-on-surface">Julian Vane</h4>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-primary/10 text-primary rounded">Executive Chef</span>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Status</p>
+<p class="font-body-md text-body-md text-primary">Active Duty</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Performance</p>
+<p class="font-body-md text-body-md">9.8/10</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Employee Card 2 -->
+<div class="glass-panel p-6 rounded-xl flex items-start gap-4 hover:translate-y-[-4px] transition-transform duration-300">
+<div class="relative">
+<img alt="Elena Rossi" class="w-20 h-20 rounded-lg object-cover border border-white/10" data-alt="A portrait of a elegant sommelier standing in a high-end restaurant wine cellar. The lighting is low-key with warm, glowing amber highlights illuminating wine bottles. The person is dressed in a professional black suit, looking refined and knowledgeable. The aesthetic is dark, luxurious, and cinematic, consistent with a Michelin-star dining management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4C38heZCdSzBQimRnEs91Zv-1F2pLHsAobxf02Re1ixeiLRQRbe99Tet7IFjRLXyp9Jy7dS1JE_b_1aFsr7HgUoX4chNGhv6YykwDYzMOtqvJXPvfEYy4hAvxFMT8m6gEmOXKy81Zoh1leWXEsgl2wBakb_vH60ubXemcnwdoubUbEulq8nLUBOlvBAmu4qfwKaK-eFQipt8iEYfAVUP5VU7Cq5F2OzK3kRypvTzVDn2oZS7SxPaMHZTY8EUNTQx-GoRgflVGkc0"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-tertiary rounded-full border-2 border-surface"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-headline-md text-on-surface">Elena Rossi</h4>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-tertiary-container/20 text-tertiary rounded">Sommelier</span>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Status</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Off-Duty</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Performance</p>
+<p class="font-body-md text-body-md">9.5/10</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Employee Card 3 -->
+<div class="glass-panel p-6 rounded-xl flex items-start gap-4 hover:translate-y-[-4px] transition-transform duration-300">
+<div class="relative">
+<img alt="Marcus Chen" class="w-20 h-20 rounded-lg object-cover border border-white/10" data-alt="A portrait of a skilled bartender mixing a drink in a dimly lit, high-end cocktail bar. The lighting is cinematic with golden amber glows reflecting off glassware. The bartender is focused and professional, dressed in a sleek dark vest. The environment is sophisticated and modern, reflecting the digital alchemy and premium design system of a Michelin-level establishment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwvlF-Ovm6rORbeICbqNBL_AeZK_PVb9uVitmnhnf3YJYJx_zOSiUvKBnFUWIe0JK1Wy_evnOkJGICcHIjCiwP4lftAtx4P8Tw8KTx3eltALNcz3UfylL2fWfTV8VL67AA6IW04IpR5dBpBSUORK0zdctVPiGX94norvGehReljmW1ZRLkZOdUiu1sSR-dd3Q1D4OVSVW4ov8XQGvyDa-_gQTPyjNV_caJ8PElMUG3NrlM-VvffjlaoWa0wQ-cbpT-LyQHlAbwZyE"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-primary rounded-full border-2 border-surface pulse-orange"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-headline-md text-on-surface">Marcus Chen</h4>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-secondary-container/20 text-secondary-fixed rounded">Lead Mixologist</span>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Status</p>
+<p class="font-body-md text-body-md text-primary">On Break</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Performance</p>
+<p class="font-body-md text-body-md">9.2/10</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Employee Card 4 -->
+<div class="glass-panel p-6 rounded-xl flex items-start gap-4 hover:translate-y-[-4px] transition-transform duration-300">
+<div class="relative">
+<img alt="Sasha de Lyon" class="w-20 h-20 rounded-lg object-cover border border-white/10" data-alt="Portrait of a head of house or maitre d' in a luxury restaurant entrance. The setting is minimal and elegant with dark wood and warm amber lighting. The individual is dressed in a sharp, premium black suit and exhibits exceptional poise and hospitality. The photography captures a crisp, high-end aesthetic with a focus on professional detail and cinematic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZTGY2zfqXF_Soz9JQNLIhEZgur2r-E2gOl-4M8lrPxq7W1nyUwhCQWxvZVIPA_Y3c27mGreeNpid7nKwcGlNamSsMinlHgpTkG74GJ3FcGig9BOJCvHIcbWfT3psYtlM44hokVEfqBjWD6GAvxgvAPCIHXtgPa0gtxGAA2NSO5BmIhT2MSbc6BZZb2TEVhbDWT5jumbZYXrijc_mMmG9dXLvqb1uwTesHTfwsfbVBTkQLdt6IuAdXpBzWk0-BBwU7v9FvaDjz3j0"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-primary rounded-full border-2 border-surface pulse-orange"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-headline-md text-on-surface">Sasha de Lyon</h4>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-primary/10 text-primary rounded">Maître d'hôtel</span>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Status</p>
+<p class="font-body-md text-body-md text-primary">On Shift</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">Performance</p>
+<p class="font-body-md text-body-md">9.9/10</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Shift Ledger / Payroll Preview -->
+<div class="glass-panel rounded-xl overflow-hidden mt-12">
+<div class="px-8 py-6 border-b border-white/10 flex justify-between items-center bg-white/2">
+<h3 class="font-headline-md text-headline-md">Payroll Ledger</h3>
+<button class="text-primary font-body-md hover:underline">View Full Statement</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Employee</th>
+<th class="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Hours</th>
+<th class="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Overtime</th>
+<th class="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Gross Pay</th>
+<th class="px-8 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="ledger-row group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center font-label-sm text-primary">JV</div>
+<span class="font-body-md text-body-md">Julian Vane</span>
+</div>
+</td>
+<td class="px-8 py-5 font-body-md">160.0</td>
+<td class="px-8 py-5 font-body-md text-primary">+12.5</td>
+<td class="px-8 py-5 font-body-md font-bold">$12,450.00</td>
+<td class="px-8 py-5">
+<span class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm">Approved</span>
+</span>
+</td>
+</tr>
+<tr class="ledger-row group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center font-label-sm text-primary">ER</div>
+<span class="font-body-md text-body-md">Elena Rossi</span>
+</div>
+</td>
+<td class="px-8 py-5 font-body-md">152.0</td>
+<td class="px-8 py-5 font-body-md">--</td>
+<td class="px-8 py-5 font-body-md font-bold">$8,900.00</td>
+<td class="px-8 py-5">
+<span class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">pending</span>
+<span class="font-label-sm">Pending</span>
+</span>
+</td>
+</tr>
+<tr class="ledger-row group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-variant flex items-center justify-center font-label-sm text-primary">MC</div>
+<span class="font-body-md text-body-md">Marcus Chen</span>
+</div>
+</td>
+<td class="px-8 py-5 font-body-md">148.5</td>
+<td class="px-8 py-5 font-body-md text-primary">+4.0</td>
+<td class="px-8 py-5 font-body-md font-bold">$7,620.00</td>
+<td class="px-8 py-5">
+<span class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm">Approved</span>
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Shift Scheduling Sidebar -->
+<aside class="space-y-6">
+<div class="glass-panel rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md">Shift Planner</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary cursor-pointer">chevron_left</span>
+<span class="font-body-md font-bold">Oct 24 - 30</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">chevron_right</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-lg bg-surface-container-high border-l-4 border-primary">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-primary uppercase">Tonight | 18:00 - 02:00</span>
+<span class="material-symbols-outlined text-[20px] cursor-move">drag_indicator</span>
+</div>
+<h5 class="font-body-md font-bold">Dinner Service - Michelin Gala</h5>
+<div class="flex -space-x-2 mt-3 overflow-hidden">
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC31EnlRVOyBh8GUFIS0wrD2fjoEXoNvoI0I6WqUh3QqgFAITuzlgINgxV8N1eRqRtBoROTpr4aZh7lI2Zo_UzSHk4kKsgFtoxRUETh46wpMaQqIKAI8qMloqskkTLoANS2NucuoEcSsl8v1P4890wTHa9VwyWAnZ2jV8ljAB1Xrc7xnd1qx92PW1NHWsarXyUkrJpSKMPuo_1YmZBg57STxQNbevkmtLXptblPzf-iuC45kk1Wr8Bof1HmUCwrzunxJ41O5aaU1I8"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwjYWSaIW_nIXCZQgNgr0p5B01BFzDOsq70ciBBEErShintC78pBsCEBCCtgVcKDLFEV3NECFbw3gY_GLcP4Ou0d_2K8L3-dicAJUzuQRDGuEqpwwJ_xbodTgtRvlJhirH-sGV5gv6HvEAt8D1aMi84w4yZ2MLU4Nk5Yw8tC7y29wg0ANKDGcFF0Fay-51OBecN-Ny-Ok2tbNg79B_TUCEh6IkBYvZeWPxKPu8BrNbGs2q3SsC7rdR2hW1k457Aj87K7T3esUkpK4"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYcBnkiawK9ciI9sO8-C-tXKObQMQcmK2_w5u8cJl5cCO1rW0ilewiZB5Ol3dHH8KYN1Q148ySfSmwPpGKb8tlEFockFZqmPlH6i6r_rvyC9tU_BiOj54RVE_sBjCM_OKoOSJA5uBBFqq4-y5AbSEOlMbV-dCpMlhkc2GRIIE3lCOBvcIQp5xPlS-L7nFh_eSkPzPx5PLMtlDcfeFO1Wsx-WIzUwGmNJ6QQAwTbdFf75KKk7TdnOxwDm-4VSVBmW34uZY9_Zz4bY4"/>
+<div class="flex items-center justify-center h-6 w-6 rounded-full ring-2 ring-surface-container-high bg-surface-variant font-label-sm text-[10px] text-primary">+5</div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high/40 border-l-4 border-white/10 hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Tue Oct 25 | 10:00 - 16:00</span>
+<span class="material-symbols-outlined text-[20px] cursor-move text-on-surface-variant/20">drag_indicator</span>
+</div>
+<h5 class="font-body-md font-bold text-on-surface-variant">Lunch Prep &amp; Service</h5>
+<div class="mt-3 flex gap-2">
+<span class="font-label-sm text-label-sm px-2 py-0.5 border border-white/10 rounded">3 Staff Needed</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-high/40 border-l-4 border-white/10 hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Wed Oct 26 | 09:00 - 17:00</span>
+<span class="material-symbols-outlined text-[20px] cursor-move text-on-surface-variant/20">drag_indicator</span>
+</div>
+<h5 class="font-body-md font-bold text-on-surface-variant">Inventory Audit &amp; Tasting</h5>
+<div class="mt-3 flex gap-2">
+<span class="font-label-sm text-label-sm px-2 py-0.5 bg-tertiary/10 text-tertiary rounded">Management Only</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 rounded-lg border-2 border-dashed border-white/10 text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-body-md">Create New Shift</span>
+</button>
+</div>
+<!-- Performance Insights -->
+<div class="glass-panel rounded-xl p-6 bg-primary-container/5 overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-2">Insights</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Staff turnover has decreased by <span class="text-primary font-bold">14%</span> this quarter.</p>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span>MORALE INDEX</span>
+<span>HIGH</span>
+</div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span>SHIFT COVERAGE</span>
+<span>OPTIMAL</span>
+</div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[95%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/10 blur-[80px] rounded-full"></div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center neumorphic-button z-50 hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined text-[32px]">bolt</span>
+</button>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('.ledger-row').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = 'inset 0 0 20px rgba(255, 183, 125, 0.05)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = 'none';
+            });
+        });
+
+        // Simple Drag and Drop Visualization Placeholder
+        const shifts = document.querySelectorAll('.cursor-move').forEach(icon => {
+            icon.addEventListener('mousedown', (e) => {
+                const card = e.target.closest('.p-4');
+                card.style.opacity = '0.5';
+                card.style.transform = 'scale(0.95)';
+            });
+            icon.addEventListener('mouseup', (e) => {
+                const card = e.target.closest('.p-4');
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

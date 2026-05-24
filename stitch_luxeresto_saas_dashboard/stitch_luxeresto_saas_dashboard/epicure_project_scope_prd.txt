@@ -1,0 +1,17 @@
+# Epicure Restaurant Management System - PRD
+
+## Vision
+A billion-dollar startup SaaS product for high-end restaurants, combining luxury aesthetics with futuristic POS and management capabilities.
+
+## Core Screens
+1. **Landing Page**: Cinematic hero, animated dashboard previews, feature cards (POS, Kitchen, Inventory), and 3D pricing tiers.
+2. **Main Dashboard**: Futuristic sidebar, revenue analytics (animated charts), live kitchen status, and reservation heatmaps.
+3. **POS System**: Image-rich food cards, live bill calculator, split-bill logic, and animated checkout.
+4. **Table Reservation**: Visual floor plan, drag-and-drop tables, occupancy heatmap, and customer detail popups.
+5. **Kitchen Display (KDS)**: High-contrast order cards, priority glowing indicators, and swipe-to-complete interactions.
+
+## Design Principles
+- Glassmorphism + Neumorphism hybrid.
+- Smooth micro-interactions and Framer-style transitions.
+- Matte black and warm amber palette.
+- High-fidelity realistic data.
