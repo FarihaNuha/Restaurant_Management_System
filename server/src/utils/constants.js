@@ -1,11 +1,38 @@
 export const ROLES = {
   SUPER_ADMIN: 'super_admin',
+  OWNER: 'owner',
   ADMIN: 'admin',
   MANAGER: 'manager',
   CHEF: 'chef',
-  STAFF: 'staff',
+  CASHIER: 'cashier',
   WAITER: 'waiter',
+  STAFF: 'staff',
 };
+
+export const ROLE_HIERARCHY = {
+  super_admin: 0,
+  owner: 1,
+  admin: 2,
+  manager: 3,
+  chef: 4,
+  cashier: 4,
+  waiter: 5,
+  staff: 5,
+};
+
+export const ROLE_PERMISSIONS = {
+  super_admin: ['*'],
+  owner: ['dashboard', 'menu:manage', 'orders:all', 'reservations:all', 'staff:manage', 'inventory:manage', 'settings:all', 'reports:all', 'pos:all'],
+  admin: ['dashboard', 'menu:manage', 'orders:all', 'reservations:all', 'staff:view', 'inventory:manage', 'settings:view', 'reports:view', 'pos:all'],
+  manager: ['dashboard', 'menu:manage', 'orders:all', 'reservations:all', 'staff:view', 'inventory:view', 'settings:view', 'reports:view', 'pos:all'],
+  chef: ['dashboard', 'menu:view', 'orders:kitchen', 'inventory:view'],
+  cashier: ['dashboard', 'orders:process', 'pos:all'],
+  waiter: ['dashboard', 'orders:create', 'reservations:create', 'pos:order'],
+  staff: ['dashboard', 'menu:view'],
+};
+
+export const OTP_LENGTH = 6;
+export const OTP_EXPIRY_MINUTES = 10;
 
 export const ORDER_STATUS = {
   PENDING: 'pending',

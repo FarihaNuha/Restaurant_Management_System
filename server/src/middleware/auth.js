@@ -15,8 +15,8 @@ const auth = asyncHandler(async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, env.jwtAccessSecret);
-    const user = await User.findById(decoded.id).select('-password -refreshToken');
 
+    const user = await User.findById(decoded.id);
     if (!user) {
       throw ApiError.unauthorized('User not found');
     }
@@ -25,7 +25,12 @@ const auth = asyncHandler(async (req, res, next) => {
       throw ApiError.forbidden('User account is deactivated');
     }
 
+    if (user.isPasswordChangedAfter(decoded.iat)) {
+      throw ApiError.unauthorized('Password has been changed. Please login again.');
+    }
+
     req.user = user;
+    req.accessToken = token;
     next();
   } catch (error) {
     if (error instanceof ApiError) throw error;
